@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+</head>
+
+<body>
+
+<h2>Login</h2>
+
+<input type="text" id="id" placeholder="ID"><br>
+<input type="password" id="psword" placeholder="Password"><br>
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<script>
+
+async function login(){
+
+    const id = document.getElementById("id").value;
+    const psword = document.getElementById("psword").value;
+
+    const res = await fetch("/api/login",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            id:id,
+            psword:psword
+        })
+    });
+
+    const data = await res.json();
+
+    if(data.success){
+
+        document.getElementById("msg").innerHTML =
+            "환영합니다 : " + data.user.name;
+
+    }else{
+
+        document.getElementById("msg").innerHTML =
+            data.message;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
